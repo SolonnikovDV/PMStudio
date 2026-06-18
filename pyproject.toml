@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proxy-mart-ui"
+version = "0.1.0"
+description = "PMStudio — local studio for generating and releasing Greenplum proxy mart artifacts."
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "jinja2",
+  "pydantic",
+  "python-multipart",
+  "email-validator",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[project.scripts]
+proxy-mart = "proxy_mart.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+proxy_mart = [
+  "requirements.txt",
+  "requirements-dev.txt",
+  "web/templates/**/*.html",
+  "web/static/css/*.css",
+  "web/static/js/*.js",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

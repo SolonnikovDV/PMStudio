@@ -1,0 +1,17 @@
+# Local / generated
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+example/
+tig_app_ru.py
+TODO.md
+.pytest_cache/
+example/
+docs/
+.pytest_cache/
+forward_pack.py
+forward_unpack.py
+
+# --- DCI local/runtime (do not publish) ---
+.cursor/

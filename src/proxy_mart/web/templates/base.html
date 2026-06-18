@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}PMStudio{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/macos-theme.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <h1>PMStudio</h1>
+        <p class="app-tagline">Proxy-витрина в релиз.</p>
+        <nav class="nav-list nav-primary" aria-label="Страницы приложения">
+          <a href="/" class="{% if active_page == 'generator' %}is-active{% endif %}">Generator</a>
+          <a href="/about" class="{% if active_page == 'about' %}is-active{% endif %}">About</a>
+        </nav>
+        {% if active_page == 'generator' %}
+        <nav class="nav-list nav-sections" data-sidebar-nav aria-label="Разделы генератора">
+          <a href="#workspace" data-nav-section="workspace">Workspace</a>
+          <a href="#proxy-mart" data-nav-section="proxy-mart">Proxy Mart</a>
+          <a href="#attributes" data-nav-section="attributes">Attributes</a>
+          <a href="#release" data-nav-section="release">Release</a>
+          <a href="#preview" data-nav-section="preview">Preview</a>
+        </nav>
+        {% endif %}
+      </aside>
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <script src="{{ url_for('static', path='/js/app.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>
+

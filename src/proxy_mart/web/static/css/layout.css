@@ -1,0 +1,89 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 22px;
+  background: rgba(246, 248, 251, 0.96);
+  border-right: 1px solid #d7dde5;
+}
+
+.sidebar h1 {
+  margin: 18px 0 8px;
+  font-size: 22px;
+}
+
+.app-tagline {
+  margin: 0 0 28px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.content {
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.content [id="workspace"],
+.content [id="proxy-mart"],
+.content [id="attributes"],
+.content [id="release"],
+.content [id="preview"] {
+  scroll-margin-top: 24px;
+}
+
+.wizard-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.9fr) minmax(520px, 1.35fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-grid .proxy-panel {
+  grid-row: span 2;
+}
+
+.dashboard-grid .release-panel {
+  grid-column: 1;
+}
+
+.preview-panel {
+  min-width: 0;
+}
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .wizard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid .proxy-panel {
+    grid-row: auto;
+  }
+
+  .dashboard-grid .release-panel {
+    grid-column: auto;
+  }
+}
+
