@@ -1,2 +1,0 @@
-"""Server-rendered web UI."""
-

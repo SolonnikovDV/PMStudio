@@ -12,6 +12,7 @@ docs/
 .pytest_cache/
 forward_pack.py
 forward_unpack.py
+forward_codec.py
 
 # --- DCI local/runtime (do not publish) ---
 .cursor/
